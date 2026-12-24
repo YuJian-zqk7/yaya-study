@@ -1981,6 +1981,12 @@ html[data-design="cosmos"] #appLayer .q-stem,html[data-design="black"] #appLayer
 /* 多端适配补丁：内容高于可见区域时页面内可纵向滚动，避免矮屏/横屏/桌面窗口裁切底部入口 */
 .home__page { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .home__page::-webkit-scrollbar { display: none; }
+/* 正确率卡片：矮屏/窄屏下内容高于固定高度时由内容撑开，避免“已做/连对”被裁切或与圆环重叠 */
+#screen[data-design=neutral] .home__page[data-page="0"] .widget--half.wg-rate { height: auto !important; min-height: clamp(98px, 14dvh, 125px); }
+/* 超窄屏（如 320px）：缩小圆环给右侧文字让位，避免“连对 0”折行不美观 */
+@media (max-width: 355px) {
+  #screen[data-design=neutral] .home__page[data-page="0"] .wg-rate .ring#wgRing { --size: 44px !important; font-size: 13px; width: 44px; height: 44px; }
+}
 </style></head><body>
 
 <!-- ============ SVG 图标精灵（线性 2px，统一圆角端点） ============ -->
